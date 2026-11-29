@@ -27,9 +27,14 @@ header('X-Accel-Buffering: no');
 </head><?php
 		include("shared_inc/language.inc.php");
 		include("shared_inc/wiki_functions.inc.php");
-		require_once("shared_inc/wiki_site.inc.php");
+    	require_once("shared_inc/wiki_site.inc.php");
+		class PageNotFoundException extends RuntimeException
+		{
+		}
+
 		$wiki_paths = wiki_paths_from_request($_REQUEST);
-		prevent_automatic_escaping_of_input_strings();
+
+    prevent_automatic_escaping_of_input_strings();
 		$inc_dir = "wikiblame_inc";
 
 		//get the language file and decide whether rtl oder ltr is used
@@ -258,9 +263,9 @@ header('X-Accel-Buffering: no');
 		try {
 			$exec_time = do_search();
 			echo '<br>' . $exec_time;
- 		  echo '<br><br><small>' . get_url($_REQUEST['offjahr'] ?? '', $_REQUEST['offmon'] ?? '', $_REQUEST['offtag'] ?? '') . '</small></div>';
-		} catch (RuntimeException $e) {
-			echo '<div class="inputerror" data-fieldid="article">' . $messages['history_unavailable'] . '</div>';
+			echo '<br><br><small>' . get_url($_REQUEST['offjahr'], $_REQUEST['offmon'], $_REQUEST['offtag']) . '</small>';
+		} catch (PageNotFoundException $e) {
+			echo '<div class="inputerror" data-fieldid="article">' . htmlspecialchars($e->getMessage()) . '</div>';
 			echo '<br>' . str_replace('_EXECUTIONTIME_', time() - $search_beginning, $messages['execution_time']);
 		}
 		echo '</div>';
