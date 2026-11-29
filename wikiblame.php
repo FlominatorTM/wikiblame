@@ -53,7 +53,7 @@ header('X-Accel-Buffering: no');
 			'please_wait' => $messages['please_wait'],
 		];
 
-		$is_exp = stristr($_SERVER["PHP_SELF"], 'wikiblame.exp.php') !== false;
+		$is_exp = stristr($_SERVER["PHP_SELF"] ?? "", 'wikiblame.exp.php') !== false;
 		?>
 
 <body dir="<?= $text_dir ?>" <?= $is_exp ? 'class="exp"' : '' ?> data-allowedVersionsPerCall="<?= $allowedRevisionsPerCall ?>">
@@ -155,7 +155,7 @@ header('X-Accel-Buffering: no');
 					<?php echo $messages['start_date'] ?>
 				</td>
 				<td>
-					<?php datedrop_with_months("", "off", false, 2001, date("Y"), $_REQUEST['offjahr'], $_REQUEST['offmon'], $_REQUEST['offtag'], $the_months, $messages['date_format']); ?>
+					<?php datedrop_with_months("", "off", false, 2001, date("Y"), $_REQUEST['offjahr'] ?? '', $_REQUEST['offmon'] ?? '', $_REQUEST['offtag'] ?? '', $the_months, $messages['date_format']); ?>
 					<input type="button" id="resetdate" value="<?php echo $messages['reset']; ?>">
 				</td>
 			<tr>
@@ -239,7 +239,7 @@ header('X-Accel-Buffering: no');
 		//$needle = needle_regex($needle); necessary if you work with html, which is currently not the case
 		check_options(); // stops script, when wrong options are used
 		check_revision_date_format($messages);
-		if (!$use_binary_search && $_REQUEST['user'] == "") {
+		if (!$use_binary_search && ($_REQUEST['user'] ?? '') === "") {
 			check_calls_from_this_ip($limit, $ignorefirst, $skipversions);
 		}
 
@@ -258,7 +258,7 @@ header('X-Accel-Buffering: no');
 		try {
 			$exec_time = do_search();
 			echo '<br>' . $exec_time;
-			echo '<br><br><small>' . get_url($_REQUEST['offjahr'], $_REQUEST['offmon'], $_REQUEST['offtag']) . '</small>';
+ 		  echo '<br><br><small>' . get_url($_REQUEST['offjahr'] ?? '', $_REQUEST['offmon'] ?? '', $_REQUEST['offtag'] ?? '') . '</small></div>';
 		} catch (RuntimeException $e) {
 			echo '<div class="inputerror" data-fieldid="article">' . $messages['history_unavailable'] . '</div>';
 			echo '<br>' . str_replace('_EXECUTIONTIME_', time() - $search_beginning, $messages['execution_time']);
@@ -271,13 +271,13 @@ header('X-Accel-Buffering: no');
 		global $article, $articleenc, $needle, $lang, $project, $server,
 			$use_binary_search, $limit, $ignorefirst, $skipversions, $ignore_minors, $offset, $binary_search_inverse, $asc,
 			$user, $force_wikitags, $tags_present; //todo: probably $tags_present doesn't need to be exposed
-		$article = str_replace('_', ' ', $_REQUEST['article']);
+		$article = str_replace('_', ' ', $_REQUEST['article'] ?? '');
 		$articleenc = name_in_url($article);
 
-		$needle = trim($_REQUEST['needle']);
+		$needle = trim($_REQUEST['needle'] ?? '');
 
-		$lang = correct_language_mistakes($_REQUEST['lang']);
-		if ($lang == "") {
+		$lang = correct_language_mistakes($_REQUEST['lang'] ?? '');
+		if ($lang === "") {
 			if ($user_lang == "zh-hans" || $user_lang == "zh-hant") {
 				$lang = "zh";
 			} else {
@@ -285,13 +285,13 @@ header('X-Accel-Buffering: no');
 			}
 		}
 
-		$project = $_REQUEST['project'];
-		if ($project == "") {
+		$project = $_REQUEST['project'] ?? '';
+		if ($project === "") {
 			$project = "wikipedia";
 		}
 
-		$tld = $_REQUEST['tld'];
-		if ($tld == "") {
+		$tld = $_REQUEST['tld'] ?? '';
+		if ($tld === "") {
 			$tld = "org";
 		}
 		if ($lang == "blank") {
@@ -301,11 +301,11 @@ header('X-Accel-Buffering: no');
 		}
 
 		$use_binary_search = true;
-		if ($_REQUEST['searchmethod'] == "lin") {
+		if (($_REQUEST['searchmethod'] ?? '') === "lin") {
 			$use_binary_search = false;
 		}
 
-		$limit = $_REQUEST['limit'];
+		$limit = $_REQUEST['limit'] ?? '';
 
 		if ($limit == "") {
 			if ($use_binary_search) {
@@ -315,36 +315,36 @@ header('X-Accel-Buffering: no');
 			}
 		}
 
-		$ignorefirst = $_REQUEST['ignorefirst'];
+		$ignorefirst = $_REQUEST['ignorefirst'] ?? '';
 		if ($ignorefirst == "") {
 			$ignorefirst = 0;
 		}
 
-		$skipversions = $_REQUEST['skipversions'];
+		$skipversions = $_REQUEST['skipversions'] ?? '';
 		if ($skipversions == "") {
 			$skipversions = 0;
 		}
 
-		$ignore_minors = $_REQUEST['ignore_minors'];
-		if ($ignore_minors == "on") {
+		$ignore_minors = $_REQUEST['ignore_minors'] ?? '';
+		if ($ignore_minors === "on") {
 			$ignore_minors = true;
 		} else {
 			$ignore_minors = false;
 		}
 
 		//Offset = YYYYMMDDmmhhss
-		$offset = $_REQUEST['offjahr'];
-		$offset .= str_pad($_REQUEST['offmon'], 2, '0', STR_PAD_LEFT);
-		$offset .= str_pad($_REQUEST['offtag'], 2, '0', STR_PAD_LEFT);
+		$offset = $_REQUEST['offjahr'] ?? '';
+		$offset .= str_pad($_REQUEST['offmon'] ?? '', 2, '0', STR_PAD_LEFT);
+		$offset .= str_pad($_REQUEST['offtag'] ?? '', 2, '0', STR_PAD_LEFT);
 
-		$offhour = str_pad($_REQUEST['offhour'], 2, '0', STR_PAD_LEFT);
+		$offhour = str_pad($_REQUEST['offhour'] ?? '', 2, '0', STR_PAD_LEFT);
 		if ($offhour == "00") {
 			$offhour = 23;
 		} else {
 			$offhour = str_pad(Get_UTC_Hours($offhour, $server), 2, '0', STR_PAD_LEFT);
 		}
 
-		$offmin = str_pad($_REQUEST['offmin'], 2, '0', STR_PAD_LEFT);
+		$offmin = str_pad($_REQUEST['offmin'] ?? '', 2, '0', STR_PAD_LEFT);
 
 		if ($offmin == "00") {
 			$offmin = 55;
@@ -352,26 +352,26 @@ header('X-Accel-Buffering: no');
 		$offset .= $offhour . $offmin . '00';
 
 		if (strlen($offset) < 12) {
-			$offset = strftime("%Y%m%d%H%M%S");
+			$offset = date("YmdHis");
 		}
 
-		if ($_REQUEST['binary_search_inverse'] == "on") {
+		if (($_REQUEST['binary_search_inverse'] ?? '') === "on") {
 			$binary_search_inverse = true;
 		} else {
 			$binary_search_inverse = false;
 		}
 
 		$asc = false;
-		if ($_REQUEST['order'] == "asc") {
+		if (($_REQUEST['order'] ?? '') === "asc") {
 			if (!$use_binary_search) {
 				$asc = true;
 			}
 		}
 
-		$user = $_REQUEST['user'];
+		$user = $_REQUEST['user'] ?? '';
 
-		$force_wikitags = $_REQUEST['force_wikitags'];
-		if ($force_wikitags == "on") {
+		$force_wikitags = $_REQUEST['force_wikitags'] ?? '';
+		if ($force_wikitags === "on") {
 			$tags_present = true;
 		} else {
 			$force_wikitags = "off";
@@ -451,7 +451,7 @@ header('X-Accel-Buffering: no');
 		global $articleenc, $asc, $messages, $ignore_minors, $deleted_revisions;
 		$searchterm = "name=\"diff\" "; //assumes that the history begins at the first occurrence of name="diff" /> <!--removed />-->
 
-		$versionen = array(); //array to store the links in
+		$versions = array(); //array to store the links in
 		$deleted_revisions = 0;
 		$revision_html_blocks = explode($searchterm, $history);
 
@@ -537,8 +537,16 @@ header('X-Accel-Buffering: no');
 
 		$timestamp = mktime($hour, $minute, 0, $month, $day, $year);
 		$month_localized = $the_months[$month - 1];
-		$pattern = str_replace('%B', $month_localized, $messages['revision_date_format']);
-		$date_localized = strftime($pattern, $timestamp);
+		$date_localized = strtr($messages['revision_date_format'], [
+			'%B' => $month_localized,
+			'%d' => date('d', $timestamp),
+			'%e' => str_pad(date('j', $timestamp), 2, ' ', STR_PAD_LEFT),
+			'%m' => date('m', $timestamp),
+			'%Y' => date('Y', $timestamp),
+			'%H' => date('H', $timestamp),
+			'%k' => str_pad(date('G', $timestamp), 2, ' ', STR_PAD_LEFT),
+			'%M' => date('i', $timestamp),
+		]);
 
 		$id = idfromurl($one_version);
 		$versions[] = array(
@@ -679,7 +687,7 @@ header('X-Accel-Buffering: no');
 	function log_search($time = "started")
 	{
 		global $article, $needle, $lang, $project, $asc, $use_binary_search, $server, $limit, $skipversions, $get_version_time, $versions, $offset, $user, $user_lang;
-		$logfile = "log/wikiblame_" . strftime("%Y-%m-%d") . ".csv";
+		$logfile = "log/wikiblame_" . date("Y-m-d") . ".csv";
 
 		if (!file_exists($logfile)) {
 			$header = "Day;";
@@ -704,8 +712,8 @@ header('X-Accel-Buffering: no');
 
 		if ($file = fopen($logfile, "a")) {
 			fputs($file, $header);
-			fputs($file, strftime("%Y-%m-%d") . ";");
-			fputs($file, strftime("%H:%M") . ";");
+			fputs($file, date("Y-m-d") . ";");
+			fputs($file, date("H:i") . ";");
 			fputs($file, "\"" . $_SERVER['REMOTE_ADDR'] . "\";");
 			fputs($file, $user_lang . ";");
 			fputs($file, "\"" . $needle . "\";");

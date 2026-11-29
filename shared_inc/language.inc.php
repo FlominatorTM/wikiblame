@@ -48,18 +48,16 @@ function read_language()
 {
 	$user_lang = isset($_REQUEST['user_lang']) ? $_REQUEST['user_lang'] : "";
 
-	if($user_lang == "")
+	if($user_lang === "")
 	{
 		//https://www.php-resource.de/forum/php-developer-forum/22545-unterschiede-zwischen-versch-browsern-bei-http_accept_language.html
-		preg_match("/^([a-z]+)-?([^,;]*)/i", $_SERVER["HTTP_ACCEPT_LANGUAGE"], $matches);
+		if(!preg_match("/^([a-z]+)-?([^,;]*)/i", $_SERVER["HTTP_ACCEPT_LANGUAGE"] ?? "", $matches))
+		{
+			return 'en';
+		}
 
 		$user_lang = $matches[1];
-		//echo $_SERVER['HTTP_ACCEPT_LANGUAGE'];
-		if($user_lang == "")
-		{
-			$user_lang = 'en';
-		}
-		if($matches[1] == 'zh')
+		if($user_lang === 'zh')
 		{
 			switch(strtolower($matches[2]))
 			{
@@ -144,11 +142,11 @@ function correct_language_mistakes($lang)
 		case 'ΕΛΛΗΝΙΚΑ':	return 'el';
 		case 'ελληνικη':	return 'el';
 		case 'ΕΛΛΗΝΙΚΗ':	return 'el';
-		case 'françai';		return 'fr';
-		case 'francais';	return 'fr';
-		case 'français';	return 'fr';
-		case 'française';	return 'fr';
-		case 'french';		return 'fr';
+		case 'françai':		return 'fr';
+		case 'francais':	return 'fr';
+		case 'français':	return 'fr';
+		case 'française':	return 'fr';
+		case 'french':		return 'fr';
 		case 'german': 		return 'de';
 		case 'hindi': 		return 'hi';
 		case 'inggris': 	return 'id';
