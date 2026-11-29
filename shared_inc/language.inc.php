@@ -48,18 +48,16 @@ function read_language()
 {
 	$user_lang = isset($_REQUEST['user_lang']) ? $_REQUEST['user_lang'] : "";
 
-	if($user_lang == "")
+	if($user_lang === "")
 	{
 		//https://www.php-resource.de/forum/php-developer-forum/22545-unterschiede-zwischen-versch-browsern-bei-http_accept_language.html
-		preg_match("/^([a-z]+)-?([^,;]*)/i", $_SERVER["HTTP_ACCEPT_LANGUAGE"], $matches);
+		if(!preg_match("/^([a-z]+)-?([^,;]*)/i", $_SERVER["HTTP_ACCEPT_LANGUAGE"] ?? "", $matches))
+		{
+			return 'en';
+		}
 
 		$user_lang = $matches[1];
-		//echo $_SERVER['HTTP_ACCEPT_LANGUAGE'];
-		if($user_lang == "")
-		{
-			$user_lang = 'en';
-		}
-		if($matches[1] == 'zh')
+		if($user_lang === 'zh')
 		{
 			switch(strtolower($matches[2]))
 			{
