@@ -27,10 +27,11 @@ header('X-Accel-Buffering: no');
 </head><?php
 		include("shared_inc/language.inc.php");
 		include("shared_inc/wiki_functions.inc.php");
+    	require_once("shared_inc/wiki_site.inc.php");
 		class PageNotFoundException extends RuntimeException
 		{
 		}
-    require_once("shared_inc/wiki_site.inc.php");
+
 		$wiki_paths = wiki_paths_from_request($_REQUEST);
 
     prevent_automatic_escaping_of_input_strings();
