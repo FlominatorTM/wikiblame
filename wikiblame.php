@@ -27,12 +27,13 @@ header('X-Accel-Buffering: no');
 </head><?php
 		include("shared_inc/language.inc.php");
 		include("shared_inc/wiki_functions.inc.php");
-
 		class PageNotFoundException extends RuntimeException
 		{
 		}
+    require_once("shared_inc/wiki_site.inc.php");
+		$wiki_paths = wiki_paths_from_request($_REQUEST);
 
-		prevent_automatic_escaping_of_input_strings();
+    prevent_automatic_escaping_of_input_strings();
 		$inc_dir = "wikiblame_inc";
 
 		//get the language file and decide whether rtl oder ltr is used
@@ -52,10 +53,11 @@ header('X-Accel-Buffering: no');
 			'get_less_versions' => $messages['get_less_versions'],
 			'paste_url' => $messages['paste_url'],
 			'no_valid_url' => $messages['no_valid_url'],
+			'discovery_failed' => $messages['discovery_failed'],
 			'please_wait' => $messages['please_wait'],
 		];
 
-		$is_exp = stristr($_SERVER["PHP_SELF"], 'wikiblame.exp.php') !== false;
+		$is_exp = stristr($_SERVER["PHP_SELF"] ?? "", 'wikiblame.exp.php') !== false;
 		?>
 
 <body dir="<?= $text_dir ?>" <?= $is_exp ? 'class="exp"' : '' ?> data-allowedVersionsPerCall="<?= $allowedRevisionsPerCall ?>">
@@ -157,7 +159,7 @@ header('X-Accel-Buffering: no');
 					<?php echo $messages['start_date'] ?>
 				</td>
 				<td>
-					<?php datedrop_with_months("", "off", false, 2001, date("Y"), $_REQUEST['offjahr'], $_REQUEST['offmon'], $_REQUEST['offtag'], $the_months, $messages['date_format']); ?>
+					<?php datedrop_with_months("", "off", false, 2001, date("Y"), $_REQUEST['offjahr'] ?? '', $_REQUEST['offmon'] ?? '', $_REQUEST['offtag'] ?? '', $the_months, $messages['date_format']); ?>
 					<input type="button" id="resetdate" value="<?php echo $messages['reset']; ?>">
 				</td>
 			<tr>
@@ -222,6 +224,7 @@ header('X-Accel-Buffering: no');
 				<td colspan="2">
 					<input name="start" id="start" type="submit" value="<?php echo $messages['start'] ?>">
 					<input name="user" id="user" type="hidden" value="<?php echo $user ?>">
+					<input name="wiki_paths" id="wiki_paths" type="hidden" value="<?= !empty($_REQUEST['wiki_paths']) ? htmlspecialchars(json_encode($wiki_paths), ENT_QUOTES) : '' ?>">
 				</td>
 			</tr>
 		</table>
@@ -240,15 +243,15 @@ header('X-Accel-Buffering: no');
 		//$needle = needle_regex($needle); necessary if you work with html, which is currently not the case
 		check_options(); // stops script, when wrong options are used
 		check_revision_date_format($messages);
-		if (!$use_binary_search && $_REQUEST['user'] == "") {
+		if (!$use_binary_search && ($_REQUEST['user'] ?? '') === "") {
 			check_calls_from_this_ip($limit, $ignorefirst, $skipversions);
 		}
 
 		//@TODO: create a method from this
 		if ($tags_present) {
-			$msg = str_replace('_ARTICLELINK_', "<a href=\"https://" . $server . "/wiki/" . $article . "\">$article</a>", $messages['search_in_progress_wikitags']);
+			$msg = str_replace('_ARTICLELINK_', '<a href="' . htmlspecialchars(wiki_page_url($server, $article), ENT_QUOTES) . '">' . htmlspecialchars($article) . '</a>', $messages['search_in_progress_wikitags']);
 		} else {
-			$msg = str_replace('_ARTICLELINK_', "<a href=\"https://" . $server . "/wiki/" . $article . "\">$article</a>", $messages['search_in_progress_text']);
+			$msg = str_replace('_ARTICLELINK_', '<a href="' . htmlspecialchars(wiki_page_url($server, $article), ENT_QUOTES) . '">' . htmlspecialchars($article) . '</a>', $messages['search_in_progress_text']);
 		}
 
 		$msg = str_replace('_NEEDLE_', htmlspecialchars($needle), $msg);
@@ -272,13 +275,13 @@ header('X-Accel-Buffering: no');
 		global $article, $articleenc, $needle, $lang, $project, $server,
 			$use_binary_search, $limit, $ignorefirst, $skipversions, $ignore_minors, $offset, $binary_search_inverse, $asc,
 			$user, $force_wikitags, $tags_present; //todo: probably $tags_present doesn't need to be exposed
-		$article = str_replace('_', ' ', $_REQUEST['article']);
+		$article = str_replace('_', ' ', $_REQUEST['article'] ?? '');
 		$articleenc = name_in_url($article);
 
-		$needle = trim($_REQUEST['needle']);
+		$needle = trim($_REQUEST['needle'] ?? '');
 
-		$lang = correct_language_mistakes($_REQUEST['lang']);
-		if ($lang == "") {
+		$lang = correct_language_mistakes($_REQUEST['lang'] ?? '');
+		if ($lang === "") {
 			if ($user_lang == "zh-hans" || $user_lang == "zh-hant") {
 				$lang = "zh";
 			} else {
@@ -286,13 +289,13 @@ header('X-Accel-Buffering: no');
 			}
 		}
 
-		$project = $_REQUEST['project'];
-		if ($project == "") {
+		$project = $_REQUEST['project'] ?? '';
+		if ($project === "") {
 			$project = "wikipedia";
 		}
 
-		$tld = $_REQUEST['tld'];
-		if ($tld == "") {
+		$tld = $_REQUEST['tld'] ?? '';
+		if ($tld === "") {
 			$tld = "org";
 		}
 		if ($lang == "blank") {
@@ -302,11 +305,11 @@ header('X-Accel-Buffering: no');
 		}
 
 		$use_binary_search = true;
-		if ($_REQUEST['searchmethod'] == "lin") {
+		if (($_REQUEST['searchmethod'] ?? '') === "lin") {
 			$use_binary_search = false;
 		}
 
-		$limit = $_REQUEST['limit'];
+		$limit = $_REQUEST['limit'] ?? '';
 
 		if ($limit == "") {
 			if ($use_binary_search) {
@@ -316,36 +319,36 @@ header('X-Accel-Buffering: no');
 			}
 		}
 
-		$ignorefirst = $_REQUEST['ignorefirst'];
+		$ignorefirst = $_REQUEST['ignorefirst'] ?? '';
 		if ($ignorefirst == "") {
 			$ignorefirst = 0;
 		}
 
-		$skipversions = $_REQUEST['skipversions'];
+		$skipversions = $_REQUEST['skipversions'] ?? '';
 		if ($skipversions == "") {
 			$skipversions = 0;
 		}
 
-		$ignore_minors = $_REQUEST['ignore_minors'];
-		if ($ignore_minors == "on") {
+		$ignore_minors = $_REQUEST['ignore_minors'] ?? '';
+		if ($ignore_minors === "on") {
 			$ignore_minors = true;
 		} else {
 			$ignore_minors = false;
 		}
 
 		//Offset = YYYYMMDDmmhhss
-		$offset = $_REQUEST['offjahr'];
-		$offset .= str_pad($_REQUEST['offmon'], 2, '0', STR_PAD_LEFT);
-		$offset .= str_pad($_REQUEST['offtag'], 2, '0', STR_PAD_LEFT);
+		$offset = $_REQUEST['offjahr'] ?? '';
+		$offset .= str_pad($_REQUEST['offmon'] ?? '', 2, '0', STR_PAD_LEFT);
+		$offset .= str_pad($_REQUEST['offtag'] ?? '', 2, '0', STR_PAD_LEFT);
 
-		$offhour = str_pad($_REQUEST['offhour'], 2, '0', STR_PAD_LEFT);
+		$offhour = str_pad($_REQUEST['offhour'] ?? '', 2, '0', STR_PAD_LEFT);
 		if ($offhour == "00") {
 			$offhour = 23;
 		} else {
 			$offhour = str_pad(Get_UTC_Hours($offhour, $server), 2, '0', STR_PAD_LEFT);
 		}
 
-		$offmin = str_pad($_REQUEST['offmin'], 2, '0', STR_PAD_LEFT);
+		$offmin = str_pad($_REQUEST['offmin'] ?? '', 2, '0', STR_PAD_LEFT);
 
 		if ($offmin == "00") {
 			$offmin = 55;
@@ -353,26 +356,26 @@ header('X-Accel-Buffering: no');
 		$offset .= $offhour . $offmin . '00';
 
 		if (strlen($offset) < 12) {
-			$offset = strftime("%Y%m%d%H%M%S");
+			$offset = date("YmdHis");
 		}
 
-		if ($_REQUEST['binary_search_inverse'] == "on") {
+		if (($_REQUEST['binary_search_inverse'] ?? '') === "on") {
 			$binary_search_inverse = true;
 		} else {
 			$binary_search_inverse = false;
 		}
 
 		$asc = false;
-		if ($_REQUEST['order'] == "asc") {
+		if (($_REQUEST['order'] ?? '') === "asc") {
 			if (!$use_binary_search) {
 				$asc = true;
 			}
 		}
 
-		$user = $_REQUEST['user'];
+		$user = $_REQUEST['user'] ?? '';
 
-		$force_wikitags = $_REQUEST['force_wikitags'];
-		if ($force_wikitags == "on") {
+		$force_wikitags = $_REQUEST['force_wikitags'] ?? '';
+		if ($force_wikitags === "on") {
 			$tags_present = true;
 		} else {
 			$force_wikitags = "off";
@@ -426,12 +429,21 @@ header('X-Accel-Buffering: no');
 
 	function get_all_versions($articleenc, $offset)
 	{
-		global $limit, $server, $user_lang, $messages;
-		$historyurl = "https://" . $server . "/wiki/" . $articleenc . "?action=history&limit=$limit&offset=$offset&uselang=en";	//$user_lang"
-		$history = curl_request($historyurl, null, $httpcode);
-		if ($httpcode == 404) {
-			throw new PageNotFoundException($messages['page_not_found']);
+		global $limit, $server, $user_lang, $asc, $ignore_minors, $deleted_revisions, $the_months, $messages;
+		if (!empty($_REQUEST['wiki_paths'])) {
+			$history = wiki_revision_history(wiki_endpoint($server, 'api'), urldecode($articleenc), $offset, $limit, $ignore_minors);
+			$deleted_revisions = $history['deleted'];
+			$versions = array_map(function ($revision) use ($the_months, $messages) {
+				return wiki_revision_record($revision, $the_months, $messages['revision_date_format']);
+			}, $history['revisions']);
+			if ($asc) {
+				$versions = array_reverse($versions);
+			}
+			echo str_replace('_NUMBEROFVERSIONS_', count($versions), $messages['versions_found']) . '<br>';
+			return $versions;
 		}
+		$historyurl = wiki_endpoint($server, 'script') . "?title=" . $articleenc . "&action=history&limit=$limit&offset=$offset&uselang=en";	//$user_lang"
+		$history = curl_request($historyurl);
 		//echo "<hr><pre>$history</pre><hr>";
 		return listversions($history);
 	}
@@ -443,7 +455,7 @@ header('X-Accel-Buffering: no');
 		global $articleenc, $asc, $messages, $ignore_minors, $deleted_revisions;
 		$searchterm = "name=\"diff\" "; //assumes that the history begins at the first occurrence of name="diff" /> <!--removed />-->
 
-		$versionen = array(); //array to store the links in
+		$versions = array(); //array to store the links in
 		$deleted_revisions = 0;
 		$revision_html_blocks = explode($searchterm, $history);
 
@@ -529,8 +541,16 @@ header('X-Accel-Buffering: no');
 
 		$timestamp = mktime($hour, $minute, 0, $month, $day, $year);
 		$month_localized = $the_months[$month - 1];
-		$pattern = str_replace('%B', $month_localized, $messages['revision_date_format']);
-		$date_localized = strftime($pattern, $timestamp);
+		$date_localized = strtr($messages['revision_date_format'], [
+			'%B' => $month_localized,
+			'%d' => date('d', $timestamp),
+			'%e' => str_pad(date('j', $timestamp), 2, ' ', STR_PAD_LEFT),
+			'%m' => date('m', $timestamp),
+			'%Y' => date('Y', $timestamp),
+			'%H' => date('H', $timestamp),
+			'%k' => str_pad(date('G', $timestamp), 2, ' ', STR_PAD_LEFT),
+			'%M' => date('i', $timestamp),
+		]);
 
 		$id = idfromurl($one_version);
 		$versions[] = array(
@@ -590,12 +610,12 @@ header('X-Accel-Buffering: no');
 		set_time_limit(60);
 		global $server, $articleenc, $tags_present;
 		if ($tags_present) {
-			$url = "https://$server/w/api.php?format=json&formatversion=2&action=query&prop=revisions&revids=$id&rvprop=content&rvslots=main";
+			$url = wiki_endpoint($server, 'api') . "?format=json&formatversion=2&action=query&prop=revisions&revids=$id&rvprop=content&rvslots=main";
 			$json = json_decode(curl_request($url), true);
 			$versionpage = $json['query']['pages'][0]['revisions'][0]['slots']['main']['content'];
 		} else {
-			$url = "https://" . $server . "/w/api.php?action=parse&disableeditsection=&formatversion=2&prop=text&oldid=" . $id . "&format=json";
-			if (stristr($server, "fandom")) {
+			$url = wiki_endpoint($server, 'api') . "?action=parse&disableeditsection=&formatversion=2&prop=text&oldid=" . $id . "&format=json";
+			if (stristr($server, "fandom") && empty($_REQUEST['wiki_paths'])) {
 				$url = str_replace("/w/", "/", $url);
 			}
 
@@ -671,7 +691,7 @@ header('X-Accel-Buffering: no');
 	function log_search($time = "started")
 	{
 		global $article, $needle, $lang, $project, $asc, $use_binary_search, $server, $limit, $skipversions, $get_version_time, $versions, $offset, $user, $user_lang;
-		$logfile = "log/wikiblame_" . strftime("%Y-%m-%d") . ".csv";
+		$logfile = "log/wikiblame_" . date("Y-m-d") . ".csv";
 
 		if (!file_exists($logfile)) {
 			$header = "Day;";
@@ -696,8 +716,8 @@ header('X-Accel-Buffering: no');
 
 		if ($file = fopen($logfile, "a")) {
 			fputs($file, $header);
-			fputs($file, strftime("%Y-%m-%d") . ";");
-			fputs($file, strftime("%H:%M") . ";");
+			fputs($file, date("Y-m-d") . ";");
+			fputs($file, date("H:i") . ";");
 			fputs($file, "\"" . $_SERVER['REMOTE_ADDR'] . "\";");
 			fputs($file, $user_lang . ";");
 			fputs($file, "\"" . $needle . "\";");
@@ -990,7 +1010,7 @@ header('X-Accel-Buffering: no');
 	{
 		global $server, $articleenc;
 
-		$link = 'https://' . $server . '/w/index.php?title=' . $articleenc . '&diff=prev&oldid=' . $version['id'];
+		$link = wiki_endpoint($server, 'script') . '?title=' . $articleenc . '&diff=prev&oldid=' . $version['id'];
 
 		return '<a href="' . $link . '">' . $version['local_date'] . '</a>';
 	}
@@ -998,7 +1018,7 @@ header('X-Accel-Buffering: no');
 	function get_old_link($version)
 	{
 		global $server, $articleenc;
-		$link = 'https://' . $server . '/w/index.php?title=' . $articleenc . '&oldid=' . $version['id'];
+		$link = wiki_endpoint($server, 'script') . '?title=' . $articleenc . '&oldid=' . $version['id'];
 		return '<a href="' . $link . '">' . $version['local_date'] . '</a>';
 	}
 
@@ -1031,10 +1051,13 @@ header('X-Accel-Buffering: no');
 
 	function get_url($year, $month, $day, $hours = 23, $minutes = 55, $include_ignorefirst = true)
 	{
-		global $project, $article, $needle, $lang, $limit, $ignorefirst, $order, $force_wikitags, $user_lang, $binary_search_inverse, $user;
+		global $project, $article, $needle, $lang, $limit, $ignorefirst, $order, $force_wikitags, $user_lang, $binary_search_inverse, $user, $wiki_paths, $tld;
 		$proto = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') ? 'https://' : 'http://';
 		$url = $proto . $_SERVER["SERVER_NAME"] . $_SERVER["PHP_SELF"] . "?project=$project&amp;article=" . urlencode($article) . "&amp;needle=" . urlencode($needle) . "&amp;" . "lang=$lang&amp;limit=$limit" . "&amp;offjahr=$year&amp;offmon=$month&amp;offtag=$day&amp;offhour=$hours&amp;offmin=$minutes&amp;searchmethod=" . $_REQUEST['searchmethod'] . "&amp;order=" . $_REQUEST['order'] . "&amp;force_wikitags=$force_wikitags&amp;user_lang=$user_lang";
 
+		if (!empty($_REQUEST['wiki_paths'])) {
+			$url .= "&amp;tld=" . urlencode($tld) . "&amp;wiki_paths=" . urlencode(json_encode($wiki_paths));
+		}
 		if ($include_ignorefirst) {
 			$url .= "&amp;ignorefirst=" . $_REQUEST['ignorefirst'];
 		}
@@ -1104,7 +1127,7 @@ header('X-Accel-Buffering: no');
 
 	function Get_UTC_Hours($localHours, $server)
 	{
-		$url = "https://" . $server . "/w/api.php?action=query&meta=siteinfo&format=php";
+		$url = wiki_endpoint($server, 'api') . "?action=query&meta=siteinfo&format=php";
 		ini_set('user_agent', 'WikiBlame_by_Flominator');
 		$SiteInfo = unserialize(curl_request($url));
 		$offsetToUtc = $SiteInfo['query']['general']['timeoffset'];
