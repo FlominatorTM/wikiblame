@@ -85,3 +85,5 @@ $messages['help_translating'] = 'Hëlleft iwwersetzen op translatewiki.net';
 $messages['start_here'] = 'Vun hei aus sichen';
 $messages['too_much_versions'] = 'Dir hutt d\'Limit vu(n) __VERSIONLIMIT__ Versiounen vun der Zuel vun Ären Ufroen erreecht. Waart wgl. __WAITMINUTES__ Minutten oder wiessel op d\'binair Sich. Pardon fir dës Limitatioun.';
 $messages['not_found_at_all'] = 'Äre Sichbegrëff gouf guer net fonnt. Kuckt Är Astellungen no a probéiert et nach eng Kéier?';
+$messages['page_not_found'] = 'D\'Säit gouf op dëser Wiki net fonnt. Iwwerpréift den Numm vun der Säit, d\'Sprooch, de Projet an d\'Domain.';
+$messages['history_unavailable'] = 'De Versiounshistorique vun der Wiki konnt net ofgeruff ginn. Probéiert wgl. méi spéit nach eng Kéier.';

@@ -17,6 +17,7 @@
  * @author LNDDYL
  * @author Lauhenry
  * @author Liuxinyu970226
+ * @author LowensteinYang
  * @author Maskers
  * @author Od1n
  * @author Reke
@@ -28,6 +29,7 @@
  * @author 捍粵者
  */
 
+$text_dir = '由左至右';
 $messages['January'] = '1月';
 $messages['February'] = '2月';
 $messages['March'] = '3月';
@@ -102,3 +104,6 @@ $messages['help_translating'] = '在 translatewiki.net 協助翻譯';
 $messages['start_here'] = '由這裡開始搜尋';
 $messages['too_much_versions'] = '您已經達到 __VERSIONLIMIT__ 個版本的搜尋限制，請在 __WAITMINUTES__ 分鐘後再試或以二分法方式搜尋。不便之處，敬請原諒。';
 $messages['not_found_at_all'] = '您的搜尋字詞未能找到，確定搜尋設定正確嗎？';
+$messages['page_not_found'] = '此維基中找不到該頁面。請檢查頁面名稱、語言、專案、及網域。';
+$messages['discovery_failed'] = '無法發現此維基的設定。請檢查網址並重新嘗試。';
+$messages['history_unavailable'] = '無法取得該維基的修訂歷史。請稍後再試。';

@@ -16,6 +16,7 @@
  * @author Od1n
  * @author Revi
  * @author Sakura286
+ * @author Tensama0415
  * @author YeBoy371
  * @author Ykhwong
  * @author 그냥기여자
@@ -98,3 +99,6 @@ $messages['help_translating'] = 'translatewiki.net에서 번역 돕기';
 $messages['start_here'] = '여기서부터 검색';
 $messages['too_much_versions'] = '__VERSIONLIMIT__ 버전의 쿼리 한도에 도달했습니다. __WAITMINUTES__분 후에 다시 시도하거나 이진 검색으로 전환하시기 바랍니다. 불편을 끼쳐 드려 죄송합니다.';
 $messages['not_found_at_all'] = '검색어를 전혀 찾을 수 없습니다. 설정을 확인하고 다시 시도하세요.';
+$messages['page_not_found'] = '이 문서를 위키에서 발견하지 못했습니다. 문서 이름, 언어, 프로젝트 및 도메인을 확인하세요.';
+$messages['discovery_failed'] = '이 위키의 설정을 발견할 수 없었습니다. URL를 확인하고 다시 시도해 보세요.';
+$messages['history_unavailable'] = '위키의 편집 역사를 가져올 수 없었습니다. 나중에 다시 시도해 보세요.';

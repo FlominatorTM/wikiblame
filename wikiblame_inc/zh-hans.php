@@ -97,3 +97,6 @@ $messages['help_translating'] = '在Translatewiki.net帮助翻译';
 $messages['start_here'] = '从这里开始搜索';
 $messages['too_much_versions'] = '您已到达您的 __VERSIONLIMIT__ 个版本的查询限制。请在 __WAITMINUTES__ 分钟后再试，或切换到二分法搜索。不便之处，敬请原谅。';
 $messages['not_found_at_all'] = '完全找不到您的搜寻词。请检查设置后重试。';
+$messages['page_not_found'] = '本wiki上找不到该页面。请检查页面名称、语言、计划和域。';
+$messages['discovery_failed'] = '无法发现本wiki的设置。请检查URL并重试。';
+$messages['history_unavailable'] = '无法获取wiki的修订历史。请稍后重试。';
