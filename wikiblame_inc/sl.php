@@ -89,5 +89,6 @@ $messages['help_translating'] = 'Pomagajte prevajati na translatewiki.net';
 $messages['start_here'] = 'Išči od tukaj';
 $messages['too_much_versions'] = 'Dosegli ste omejitev poizvedb na __VERSIONLIMIT__ redakcij. Poskusite znova čez __WAITMINUTES__ minut ali preklopite na dvojiško iskanje. Opravičujemo se za nevšečnosti.';
 $messages['not_found_at_all'] = 'Vašega iskalnega niza ni bilo mogoče najti nikjer. Prosimo, preverite nastavitve in poskusite znova.';
+$messages['page_not_found'] = 'Stran ni bila najdena v tem vikiju. Preverite ime strani, jezik, projekt in domeno.';
 $messages['discovery_failed'] = 'Nastavitev tega vikija ni bilo mogoče odkriti. Preverite URL in poskusite znova.';
 $messages['history_unavailable'] = 'Zgodovine redakcij vikija ni bilo mogoče pridobiti. Poskusite znova pozneje.';

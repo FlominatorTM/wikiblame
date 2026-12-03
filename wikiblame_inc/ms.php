@@ -82,3 +82,6 @@ $messages['help_translating'] = 'Bantulah kami menterjemah di translatewiki.net'
 $messages['start_here'] = 'Cari dari sini';
 $messages['too_much_versions'] = 'Anda telah mencapai had pertanyaan __VERSIONLIMIT__ versi. Sila cuba lagi dalam __WAITMINUTES__ atau beralih ke carian binari. Maafkan kami atas kesusahan ini.';
 $messages['not_found_at_all'] = 'Kata carian anda langsung tak jumpa. Sila semak tetapan dan cuba lagi.';
+$messages['page_not_found'] = 'Laman tersebut tidak ditemui di wiki ini. Sila periksa nama laman, bahasa, projek, dan domain.';
+$messages['discovery_failed'] = 'Tidak dapat menemui tetapan wiki ini. Sila periksa URL dan cuba lagi.';
+$messages['history_unavailable'] = 'Sejarah semakan wiki tersebut tidak dapat diambil. Sila cuba lagi nanti.';

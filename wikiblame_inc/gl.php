@@ -85,3 +85,6 @@ $messages['help_translating'] = 'Axúdanos coas traducións en translatewiki.net
 $messages['start_here'] = 'Procurar a partir de aquí';
 $messages['too_much_versions'] = 'Alcanzaches o límite de pescudas de __VERSIONLIMIT__ versións. Inténtao de novo dentro de __WAITMINUTES__ minutos ou cambia á procura binaria. Sentimos o inconveniente.';
 $messages['not_found_at_all'] = 'Non se atopou o teu termo de busca. Comproba as opcións e inténtao de novo.';
+$messages['page_not_found'] = 'Non se atopou a páxina no wiki. Comproba o nome da páxina, a lingua, o proxecto e o dominio.';
+$messages['discovery_failed'] = 'Non se puido atopar a configuración deste wiki. Comproba o enderezo URL e inténtao de novo.';
+$messages['history_unavailable'] = 'Non se puido recuperar o historial de revisións do wiki. Inténtao de novo máis tarde.';
