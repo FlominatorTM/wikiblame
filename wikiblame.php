@@ -1138,7 +1138,6 @@ header('X-Accel-Buffering: no');
 	?>
 	<p class="textalign-end">
 		<!--<a href="http://www.ps-webhosting.de/?ref=k3591" target="_blank"><img alt="Webhosting von ps-webhosting.de" border="0" src="http://www.ps-webhosting.de/banner/ps_button2.gif"></a>-->
-		<a href="http://www.ramselehof.de"><img border="0" src="ramselehof_powered_feddich.jpg" alt="Ramselehof.de"></a>
 		<a href="https://validator.w3.org/check?uri=referer"><img border="0" src="https://www.w3.org/Icons/valid-html401-blue" alt="Valid HTML 4.01 Transitional" height="31" width="88"></a>
 	</p>
 </body>
