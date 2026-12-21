@@ -237,6 +237,33 @@ header('X-Accel-Buffering: no');
 		<a href="https://github.com/FlominatorTM/wikiblame"><?php echo $messages['source_code'] ?></a> -
 		<a href="https://translatewiki.net/wiki/Translating:WikiBlame"><?php echo $messages['help_translating'] ?></a> -
 		<a href="https://de.wikipedia.org/wiki/Benutzer:Flominator">by Flominator</a>
+		<?php if (strcasecmp($_SERVER['HTTP_HOST'] ?? '', 'wikiblame.toolforge.org') === 0) { ?>
+			<div id="toolcounter" hidden dir="ltr" style="margin-top: 0.5em;">
+				<a href="https://toolcounter.toolforge.org/dashboard.php?tool=wikiblame" referrerpolicy="no-referrer">Page views</a>: <span id="tc-views"></span>
+				<span aria-hidden="true"> · </span><span title="Approximate visits per browser tab; not unique people">Sessions</span>: <span id="tc-sessions"></span>
+			</div>
+			<script>
+				(function () {
+					if (window.location.hostname !== 'wikiblame.toolforge.org') return;
+					const counter = document.getElementById('toolcounter');
+					const views = document.getElementById('tc-views');
+					const sessions = document.getElementById('tc-sessions');
+					const observer = new MutationObserver(function () {
+						if (/^[0-9][0-9,\s]*$/.test(views.textContent) && /^[0-9][0-9,\s]*$/.test(sessions.textContent)) {
+							counter.hidden = false;
+							observer.disconnect();
+						}
+					});
+					observer.observe(counter, { childList: true, characterData: true, subtree: true });
+					const script = document.createElement('script');
+					script.src = 'https://toolcounter.toolforge.org/embed.js.php?tool=wikiblame&page=wikiblame';
+					script.async = true;
+					script.referrerPolicy = 'no-referrer';
+					script.onerror = function () { observer.disconnect(); };
+					document.head.appendChild(script);
+				})();
+			</script>
+		<?php } ?>
 	</footer>
 	<?php
 
