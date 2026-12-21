@@ -83,3 +83,6 @@ $messages['help_translating'] = 'translatewiki.net تے ترجمہ کرݨ وچ �
 $messages['start_here'] = 'اتھوں ڳولو';
 $messages['too_much_versions'] = 'تساں __VERSIONLIMIT__ ورژناں دی حد تائیں پہنچ ڳئے ہاو۔ مہربانی کر کے __WAITMINUTES__ منٹاں بعد ٻیا واری کوشش کرو یا بائنری ڳول تے چلے ونجو۔ تکلیف دی معذرت۔';
 $messages['not_found_at_all'] = 'تہاݙا ڳولݨ آلا لفظ بالکل نئیں ملیا۔ سیٹنگز ݙیکھو تے ٻیا واری کوشش کرو۔';
+$messages['page_not_found'] = 'ایں وکی تے صفحہ کائنی لبھیا۔ صفحے دا ناں، زبان، منصوبہ تے ڈومین چیک کرو۔';
+$messages['discovery_failed'] = 'ایں وکی دیاں سیٹنگز دریافت کائنی تھی سڳیاں۔ URL چیک کرو تے ولا کوشش کرو۔';
+$messages['history_unavailable'] = 'وکی دی نظر ثانی تریخ حاصل کائنی تھی سڳی۔ براہ کرم بعد وچ ولا کوشش کرو۔';
