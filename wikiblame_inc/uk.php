@@ -13,6 +13,7 @@
  * @author Gucci Mane Burrr
  * @author Ice bulldog
  * @author Ignatgg
+ * @author IxI JOKER IxI
  * @author KEL
  * @author Microcell
  * @author Movses
@@ -99,3 +100,6 @@ $messages['help_translating'] = 'Допоможіть перекласти на 
 $messages['start_here'] = 'Почати пошук звідси';
 $messages['too_much_versions'] = 'Ви досягнули ліміту запитів по кількості версій: __VERSIONLIMIT__. Будь ласка, спробуйте ще раз за __WAITMINUTES__ хвилин або використовуйте двійковий режим. Перепрошуємо за незручності.';
 $messages['not_found_at_all'] = 'За вашим запитом нічого не знайдено. Перевірте правильність налаштувань і спробуйте знову.';
+$messages['page_not_found'] = 'Сторінку не знайдено в цій вікі. Перевірте назву сторінки, мову, проєкт і домен.';
+$messages['discovery_failed'] = 'Не вдалося визначити налаштування цієї вікі. Перевірте URL-адресу та спробуйте ще раз.';
+$messages['history_unavailable'] = 'Не вдалося отримати історію редагувань цієї вікі. Будь ласка, спробуйте пізніше.';
